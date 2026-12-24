@@ -1,0 +1,15 @@
+# Secrets
+src/db.properties
+
+# Build output
+build/
+dist/
+*.class
+
+# NetBeans personal settings (keep the rest of nbproject/)
+nbproject/private/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
