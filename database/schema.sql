@@ -65,7 +65,7 @@ CREATE TABLE medicine (
     requires_prescription  BOOLEAN NOT NULL DEFAULT FALSE,   -- [FIX] Rx rule
     is_active              BOOLEAN NOT NULL DEFAULT TRUE,    -- [FIX] soft delete
     -- [FIX] Tablet / Syrup / Injection subclasses, stored in one table
-    form                   VARCHAR(10) NOT NULL CHECK (form IN ('TABLET','SYRUP','INJECTION')),
+    form                   VARCHAR(10) NOT NULL CHECK (form IN ('TABLET','SYRUP','INJECTION','CAPSULE','CREAM','DROP','INHALER')),
     mg_per_tablet          INT,
     coating_type           VARCHAR(50),
     volume_ml              INT,
