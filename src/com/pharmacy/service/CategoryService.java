@@ -1,51 +1,36 @@
 package com.pharmacy.service;
 
-import java.util.ArrayList;
-import java.util.List;
+import com.pharmacy.dao.CategoryDAO;
 import com.pharmacy.model.Category;
+import java.util.List;
 
 public class CategoryService {
 
-    private final List<Category> categories = new ArrayList<>();
+    private final CategoryDAO dao = new CategoryDAO();
 
     public void add(Category category) {
-        checkDuplicate(category.getCategoryId(), category.getCategoryName());
-        categories.add(category);
+        checkDuplicate(category);
+        dao.insert(category);
     }
 
     public void update(int id, String name, String description) {
-        Category c = findById(id);
-        checkDuplicate(id, name);
-        c.setCategoryName(name);
-        c.setDescription(description);
+        Category category = new Category(id, name, description);
+        checkDuplicate(category);
+        dao.update(category);
     }
 
     public void setActive(int id, boolean active) {
-        findById(id).setActive(active);
+        dao.setActive(id, active);
     }
 
     public List<Category> findActive() {
-        List<Category> result = new ArrayList<>();
-        for (Category c : categories) {
-            if (c.isActive()) {
-                result.add(c);
-            }
-        }
-        return result;
+        return dao.findActive();
     }
 
-    private Category findById(int id) {
-        for (Category c : categories) {
-            if (c.getCategoryId() == id) {
-                return c;
-            }
-        }
-        throw new IllegalArgumentException("Category not found.");
-    }
-
-    private void checkDuplicate(int id, String name) {
-        for (Category c : categories) {
-            if (c.getCategoryId() != id && c.getCategoryName().equalsIgnoreCase(name.trim())) {
+    private void checkDuplicate(Category category) {
+        for (Category c : dao.findActive()) {
+            if (c.getCategoryId() != category.getCategoryId()
+                    && c.getCategoryName().equalsIgnoreCase(category.getCategoryName())) {
                 throw new IllegalArgumentException("Category name already exists.");
             }
         }

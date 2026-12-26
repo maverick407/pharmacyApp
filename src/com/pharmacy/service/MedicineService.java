@@ -1,22 +1,30 @@
 package com.pharmacy.service;
 
+import com.pharmacy.dao.MedicineDAO;
+import com.pharmacy.model.Medicine;
 import java.util.ArrayList;
 import java.util.List;
-import com.pharmacy.model.Medicine;
 
 public class MedicineService implements Searchable<Medicine> {
 
-    private final List<Medicine> medicines = new ArrayList<>();
+    private final MedicineDAO dao = new MedicineDAO();
 
     public void addMedicine(Medicine medicine) {
-        if (findByCode(medicine.getMedicineCode()) != null) {
-            throw new IllegalArgumentException("Medicine code already exists.");
-        }
-        medicines.add(medicine);
+        validate(medicine);
+        dao.insert(medicine);
+    }
+
+    public void updateMedicine(Medicine medicine) {
+        validate(medicine);
+        dao.update(medicine);
+    }
+
+    public void setActive(int medicineId, boolean active) {
+        dao.setActive(medicineId, active);
     }
 
     public Medicine findByCode(String code) {
-        for (Medicine m : medicines) {
+        for (Medicine m : dao.search(code)) {
             if (m.getMedicineCode().equalsIgnoreCase(code)) {
                 return m;
             }
@@ -30,23 +38,32 @@ public class MedicineService implements Searchable<Medicine> {
     }
 
     public List<Medicine> searchMedicine(String keyword) {
-        return searchMedicine(keyword, null, false);
+        return dao.search(keyword);
     }
 
     public List<Medicine> searchMedicine(String keyword, Integer categoryId, boolean rxOnly) {
-        String q = keyword.trim().toLowerCase();
         List<Medicine> result = new ArrayList<>();
-        for (Medicine m : medicines) {
-            String generic = m.getGenericName() == null ? "" : m.getGenericName();
-            boolean textMatch = m.getBrandName().toLowerCase().contains(q)
-                    || generic.toLowerCase().contains(q)
-                    || m.getMedicineCode().toLowerCase().contains(q);
+        for (Medicine m : dao.search(keyword)) {
             boolean categoryMatch = categoryId == null || m.getCategoryId() == categoryId;
             boolean rxMatch = !rxOnly || m.isRequiresPrescription();
-            if (textMatch && categoryMatch && rxMatch) {
+            if (categoryMatch && rxMatch) {
                 result.add(m);
             }
         }
         return result;
+    }
+
+    public List<Medicine> getLowStockMedicines() {
+        return dao.findLowStock();
+    }
+
+    private void validate(Medicine medicine) {
+        if (medicine.getGenericName() == null || medicine.getGenericName().trim().isEmpty()) {
+            throw new IllegalArgumentException("Generic name is required.");
+        }
+        Medicine existing = findByCode(medicine.getMedicineCode());
+        if (existing != null && existing.getMedicineId() != medicine.getMedicineId()) {
+            throw new IllegalArgumentException("Medicine code already exists.");
+        }
     }
 }
