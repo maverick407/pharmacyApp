@@ -18,14 +18,14 @@ public class Supplier {
 
     public void setSupplierName(String name) {
         if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Supplier name is required.");
+            throw new com.pharmacy.exception.InvalidInputException("Supplier name is required.");
         }
         supplierName = name.trim();
     }
 
     public void setPhone(String value) {
         if (value == null || !value.trim().matches("0\\d{9}")) {
-            throw new IllegalArgumentException("Phone must be 10 digits starting with 0.");
+            throw new com.pharmacy.exception.InvalidInputException("Phone must be 10 digits starting with 0.");
         }
         phone = value.trim();
     }
@@ -33,7 +33,7 @@ public class Supplier {
     public void setEmail(String value) {
         String v = value == null ? "" : value.trim();
         if (!v.isEmpty() && !v.matches("[\\w.+-]+@[\\w-]+\\.[\\w.]+")) {
-            throw new IllegalArgumentException("Email format is invalid.");
+            throw new com.pharmacy.exception.InvalidInputException("Email format is invalid.");
         }
         email = v;
     }

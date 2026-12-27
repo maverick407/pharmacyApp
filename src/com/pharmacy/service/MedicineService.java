@@ -59,11 +59,11 @@ public class MedicineService implements Searchable<Medicine> {
 
     private void validate(Medicine medicine) {
         if (medicine.getGenericName() == null || medicine.getGenericName().trim().isEmpty()) {
-            throw new IllegalArgumentException("Generic name is required.");
+            throw new com.pharmacy.exception.InvalidInputException("Generic name is required.");
         }
         Medicine existing = findByCode(medicine.getMedicineCode());
         if (existing != null && existing.getMedicineId() != medicine.getMedicineId()) {
-            throw new IllegalArgumentException("Medicine code already exists.");
+            throw new com.pharmacy.exception.InvalidInputException("Medicine code already exists.");
         }
     }
 }

@@ -31,7 +31,7 @@ public class Category {
 
     public void setCategoryName(String categoryName) {
         if (categoryName == null || categoryName.trim().isEmpty()) {
-            throw new IllegalArgumentException("Category name is required.");
+            throw new com.pharmacy.exception.InvalidInputException("Category name is required.");
         }
         this.categoryName = categoryName.trim();
     }

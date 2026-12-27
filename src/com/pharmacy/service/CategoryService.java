@@ -31,7 +31,7 @@ public class CategoryService {
         for (Category c : dao.findActive()) {
             if (c.getCategoryId() != category.getCategoryId()
                     && c.getCategoryName().equalsIgnoreCase(category.getCategoryName())) {
-                throw new IllegalArgumentException("Category name already exists.");
+                throw new com.pharmacy.exception.InvalidInputException("Category name already exists.");
             }
         }
     }

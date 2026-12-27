@@ -35,7 +35,7 @@ public class SupplierService implements Searchable<Supplier> {
         for (Supplier s : dao.searchByName(supplier.getSupplierName())) {
             if (s.getSupplierId() != supplier.getSupplierId()
                     && s.getSupplierName().equalsIgnoreCase(supplier.getSupplierName())) {
-                throw new IllegalArgumentException("Supplier name already exists.");
+                throw new com.pharmacy.exception.InvalidInputException("Supplier name already exists.");
             }
         }
     }

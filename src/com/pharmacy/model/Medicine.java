@@ -23,7 +23,7 @@ public abstract class Medicine {
 
     private static String required(String value, String field) {
         if (value == null || value.trim().isEmpty()) {
-            throw new IllegalArgumentException(field + " is required.");
+            throw new com.pharmacy.exception.InvalidInputException(field + " is required.");
         }
         return value.trim();
     }
@@ -38,14 +38,14 @@ public abstract class Medicine {
 
     public void setUnitPrice(BigDecimal price) {
         if (price == null || price.signum() <= 0) {
-            throw new IllegalArgumentException("Unit price must be greater than 0.");
+            throw new com.pharmacy.exception.InvalidInputException("Unit price must be greater than 0.");
         }
         unitPrice = price;
     }
 
     public void setReorderLevel(int level) {
         if (level < 0) {
-            throw new IllegalArgumentException("Reorder level cannot be negative.");
+            throw new com.pharmacy.exception.InvalidInputException("Reorder level cannot be negative.");
         }
         reorderLevel = level;
     }
