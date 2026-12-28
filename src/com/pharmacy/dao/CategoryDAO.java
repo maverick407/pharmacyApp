@@ -26,9 +26,7 @@ public class CategoryDAO {
     public List<Category> findActive() {
         String sql = "SELECT category_id, category_name, description FROM category WHERE is_active = TRUE";
         List<Category> list = new ArrayList<>();
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 list.add(new Category(rs.getInt(1), rs.getString(2), rs.getString(3)));
             }
@@ -39,8 +37,7 @@ public class CategoryDAO {
     }
 
     private void execute(String sql, Object... values) {
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             for (int i = 0; i < values.length; i++) {
                 ps.setObject(i + 1, values[i]);
             }

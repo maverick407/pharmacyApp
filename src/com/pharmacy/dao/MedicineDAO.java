@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MedicineDAO {
+
     private static final String COLUMNS = "category_id, medicine_code, brand_name, generic_name, "
             + "strength, manufacturer, unit_price, reorder_level, requires_prescription, is_active, "
             + "form, mg_per_tablet, coating_type, volume_ml, concentration, dosage_ml, route";
@@ -62,7 +63,7 @@ public class MedicineDAO {
         return new Object[]{m.getCategoryId(), m.getMedicineCode(), m.getBrandName(),
             m.getGenericName(), m.getStrength(), m.getManufacturer(), m.getUnitPrice(),
             m.getReorderLevel(), m.isRequiresPrescription(), m.isActive(),
-            m.getForm().toUpperCase(), mg, coating, volume, concentration, dosage, route};
+            m.getForm().toUpperCase().replace("DROPS", "DROP"), mg, coating, volume, concentration, dosage, route};
     }
 
     private Medicine map(ResultSet rs) throws SQLException {
@@ -102,8 +103,7 @@ public class MedicineDAO {
 
     private List<Medicine> query(String sql, Object... values) {
         List<Medicine> list = new ArrayList<>();
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             for (int i = 0; i < values.length; i++) {
                 ps.setObject(i + 1, values[i]);
             }
@@ -119,8 +119,7 @@ public class MedicineDAO {
     }
 
     private void execute(String sql, Object... values) {
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             for (int i = 0; i < values.length; i++) {
                 ps.setObject(i + 1, values[i]);
             }

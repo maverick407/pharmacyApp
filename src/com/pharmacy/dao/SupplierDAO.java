@@ -30,8 +30,7 @@ public class SupplierDAO {
     public List<Supplier> searchByName(String keyword) {
         String sql = "SELECT * FROM supplier WHERE supplier_name LIKE ? ORDER BY supplier_name";
         List<Supplier> list = new ArrayList<>();
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, "%" + keyword.trim() + "%");
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -49,8 +48,7 @@ public class SupplierDAO {
     }
 
     private void execute(String sql, Object... values) {
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             for (int i = 0; i < values.length; i++) {
                 ps.setObject(i + 1, values[i]);
             }
