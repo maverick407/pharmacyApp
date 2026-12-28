@@ -20,7 +20,7 @@ public class PurchaseOrder {
     /** poId is 0 for an order that is not yet saved. */
     public PurchaseOrder(int poId, int supplierId, int createdBy, LocalDate orderDate,
             LocalDate expectedDate, PurchaseOrderStatus status, List<PurchaseOrderItem> items) {
-        if (orderDate == null || expectedDate == null || expectedDate.isBefore(orderDate)) {
+        if (orderDate == null || (expectedDate != null && expectedDate.isBefore(orderDate))) {
             throw new InvalidInputException("Expected date cannot be before the order date.");
         }
         if (status == null || items == null || items.isEmpty()) {

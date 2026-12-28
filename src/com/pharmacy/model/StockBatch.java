@@ -34,8 +34,8 @@ public class StockBatch {
         if (quantityReceived <= 0 || quantityRemaining < 0 || quantityRemaining > quantityReceived) {
             throw new InvalidInputException("Invalid batch quantity.");
         }
-        if (costPrice == null || costPrice.signum() <= 0) {
-            throw new InvalidInputException("Cost price must be greater than zero.");
+        if (costPrice == null || costPrice.signum() < 0) {
+            throw new InvalidInputException("Cost price cannot be negative.");
         }
         this.batchId = batchId;
         this.medicineId = medicineId;
@@ -86,8 +86,8 @@ public class StockBatch {
         if (isExpired(today)) {
             throw new ExpiredMedicineException(batchNumber, expiryDate);
         }
-        if (status == BatchStatus.WRITTEN_OFF) {
-            throw new InvalidInputException("This batch was written off.");
+        if (status == BatchStatus.DAMAGED) {
+            throw new InvalidInputException("This batch was written off as damaged.");
         }
         if (quantity <= 0 || quantity > quantityReceived - quantityRemaining) {
             throw new InvalidInputException("Invalid return quantity.");
@@ -102,10 +102,10 @@ public class StockBatch {
         }
     }
 
-    /** Removes the remaining stock (expired or damaged). */
-    public void writeOff() {
+    /** Removes the remaining stock. An expired batch stays EXPIRED, otherwise it is DAMAGED. */
+    public void writeOff(LocalDate today) {
         quantityRemaining = 0;
-        status = BatchStatus.WRITTEN_OFF;
+        status = isExpired(today) ? BatchStatus.EXPIRED : BatchStatus.DAMAGED;
     }
 
     public int getBatchId() { return batchId; }
