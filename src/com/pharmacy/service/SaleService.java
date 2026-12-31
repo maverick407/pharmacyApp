@@ -3,6 +3,7 @@ package com.pharmacy.service;
 import com.pharmacy.dao.JdbcAuditLogDAO;
 import com.pharmacy.dao.SaleDAO;
 import com.pharmacy.exception.DataAccessException;
+import com.pharmacy.exception.InsufficientStockException;
 import com.pharmacy.exception.InvalidInputException;
 import com.pharmacy.exception.PharmacyException;
 import com.pharmacy.model.Permission;
@@ -35,6 +36,12 @@ public class SaleService {
         this.auth = auth;
         this.sales = sales;
         this.auditLog = auditLog;
+    }
+
+    /** Sells what is in the cart. */
+    public SaleResult completeSale(Cart cart, Integer customerId, Integer prescriptionId,
+            double discountAmount, String paymentMethod) {
+        return completeSale(cart.quantitiesById(), customerId, prescriptionId, discountAmount, paymentMethod);
     }
 
     /** cart maps medicine ID to quantity. customerId and prescriptionId may be null. */
@@ -110,7 +117,7 @@ public class SaleService {
                         needed -= take;
                     }
                     if (needed > 0) {
-                        throw new InvalidInputException("Not enough stock for " + entry.getValue().name());
+                        throw new InsufficientStockException("Not enough stock for " + entry.getValue().name());
                     }
                 }
                 if (usedPrescription != null) {
